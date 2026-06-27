@@ -1,0 +1,35 @@
+# Dependencies
+node_modules/
+frontend/node_modules/
+
+# Build output
+dist/
+frontend/dist/
+backend/target/
+
+# Local Maven cache
+backend/.m2repo/
+
+# Environment files
+.env
+.env.local
+backend/.env.local
+frontend/.env
+frontend/.env.local
+
+# Logs
+*.log
+backend/*.log
+frontend/*.log
+backend/*.err.log
+frontend/*.err.log
+
+# OS and editor files
+.DS_Store
+__MACOSX/
+.vscode/
+.idea/
+
+# Runtime/temp files
+*.tmp
+*.pid
