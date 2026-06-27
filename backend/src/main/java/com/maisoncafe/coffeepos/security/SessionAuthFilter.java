@@ -58,12 +58,20 @@ public class SessionAuthFilter extends OncePerRequestFilter {
     if (origin == null || origin.isBlank()) {
       return;
     }
-    if (origin.startsWith("http://localhost:") || origin.startsWith("http://127.0.0.1:")) {
+    if (isAllowedLocalOrigin(origin)) {
       response.setHeader("Access-Control-Allow-Origin", origin);
       response.setHeader("Access-Control-Allow-Credentials", "true");
       response.setHeader("Access-Control-Allow-Headers", "Content-Type, Authorization, X-Requested-With");
       response.setHeader("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE, OPTIONS");
       response.setHeader("Vary", "Origin");
     }
+  }
+
+  private boolean isAllowedLocalOrigin(String origin) {
+    return origin.startsWith("http://localhost:")
+        || origin.startsWith("http://127.0.0.1:")
+        || origin.startsWith("http://192.168.")
+        || origin.startsWith("http://10.")
+        || origin.matches("^http://172\\.(1[6-9]|2[0-9]|3[0-1])\\..*");
   }
 }

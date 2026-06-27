@@ -138,6 +138,32 @@ Use:
 
 The cash drawer must be connected to the receipt printer drawer port, not directly to the computer.
 
+## Desktop App
+
+The project also includes an Electron desktop package. The desktop app starts the Spring Boot backend automatically, serves the built React frontend from the backend, and stores data in a local H2 file database. Users do not need to install Java, Node.js, or MySQL to run the packaged app.
+
+Prepare desktop resources from the repository root:
+
+```powershell
+.\scripts\build-desktop.ps1
+```
+
+Build the Windows installer:
+
+```powershell
+cd desktop
+npm install
+npm run dist
+```
+
+The installer is generated in:
+
+```text
+desktop/dist/
+```
+
+The receipt printer driver still needs to be installed in Windows because hardware drivers are managed by the operating system.
+
 ## Verification
 
 Frontend:

@@ -6,6 +6,7 @@ frontend/node_modules/
 dist/
 frontend/dist/
 backend/target/
+backend/src/main/resources/static/
 
 # Local Maven cache
 backend/.m2repo/
@@ -33,3 +34,9 @@ __MACOSX/
 # Runtime/temp files
 *.tmp
 *.pid
+desktop/dist/
+desktop/out/
+desktop/runtime/
+desktop/resources/
+desktop/node_modules/
+desktop/.dev-data/
